@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classroom Monopoly — Engagement Board</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <h1>Classroom Monopoly</h1>
+        <p class="header__subtitle">Randomized engagement for your English class</p>
+      </div>
+      <div class="header__actions">
+        <button type="button" class="btn btn--ghost" id="btn-roster">Edit Roster</button>
+        <button type="button" class="btn btn--ghost" id="btn-cards">Edit Cards</button>
+        <button type="button" class="btn btn--ghost" id="btn-reset-log">Clear Log</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Session Log</h2>
+          <p class="panel__hint">Who was called this lesson</p>
+          <ul class="log-list" id="session-log"></ul>
+        </section>
+        <section class="panel panel--result" id="result-panel" hidden>
+          <h2 id="result-title">Result</h2>
+          <p class="result__message" id="result-message"></p>
+          <button type="button" class="btn btn--primary btn--block" id="btn-dismiss">Got it</button>
+        </section>
+      </aside>
+
+      <div class="board-wrapper">
+        <div class="board" id="board" aria-label="Monopoly engagement board"></div>
+
+        <div class="board-center">
+          <div class="dice-area">
+            <div class="dice" id="die-1" aria-hidden="true">⚀</div>
+            <div class="dice" id="die-2" aria-hidden="true">⚀</div>
+          </div>
+          <p class="roll-total" id="roll-total"></p>
+          <div class="center-actions">
+            <button type="button" class="btn btn--roll" id="btn-roll" disabled>
+              <span class="btn__en">Roll Dice</span>
+              <span class="btn__zh">擲骰子</span>
+            </button>
+            <button type="button" class="btn btn--quick" id="btn-quick">
+              <span class="btn__en">Quick Draw</span>
+              <span class="btn__zh">快速抽籤</span>
+            </button>
+          </div>
+          <p class="center-hint">Roll moves the token · Quick Draw skips animation</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Roster modal -->
+  <dialog class="modal" id="roster-modal">
+    <form method="dialog" class="modal__content" id="roster-form">
+      <h2>Edit Class Roster</h2>
+      <p class="modal__hint">One student name per line (33–35 students). The board updates automatically.</p>
+      <textarea id="roster-input" rows="18" placeholder="Student 1&#10;Student 2&#10;..."></textarea>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="btn-fill-default">Load 35 placeholders</button>
+        <button type="submit" class="btn btn--primary">Save Roster</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Cards modal -->
+  <dialog class="modal modal--wide" id="cards-modal">
+    <form method="dialog" class="modal__content" id="cards-form">
+      <h2>Chance &amp; Community Chest Cards</h2>
+      <p class="modal__hint">One event per line. These are drawn randomly when the token lands on those spaces.</p>
+      <div class="cards-grid">
+        <div>
+          <h3>Chance</h3>
+          <textarea id="chance-input" rows="10"></textarea>
+        </div>
+        <div>
+          <h3>Community Chest</h3>
+          <textarea id="community-input" rows="10"></textarea>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="btn-reset-cards">Restore defaults</button>
+        <button type="submit" class="btn btn--primary">Save Cards</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
